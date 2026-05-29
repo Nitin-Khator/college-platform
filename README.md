@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# College Discovery Platform MVP
 
-## Getting Started
+A production-grade Next.js MVP for a College Discovery platform (similar to Careers360 / CollegeDunia), built with the App Router, Prisma, PostgreSQL, and NextAuth.
 
-First, run the development server:
+## Architecture & Tech Stack
 
+- **Frontend**: Next.js 14 App Router, React (hooks + functional components), TailwindCSS, `shadcn/ui` components for rapid styling, and Tailwind animations for premium UI.
+- **Backend**: Next.js Route Handlers (REST APIs) for all operations.
+- **Database**: PostgreSQL (via Neon) with Prisma ORM. Prisma is configured as a singleton for development mode.
+- **Auth**: NextAuth.js (Credentials Provider) using `bcryptjs` for hashing passwords.
+
+## Local Setup
+
+### 1. Install Dependencies
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Environment Variables
+Copy the `.env.example` file to `.env`:
+```bash
+cp .env.example .env
+```
+Fill in the `DATABASE_URL`, `NEXTAUTH_SECRET`, and `NEXTAUTH_URL`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Database Setup
+Ensure your PostgreSQL database is running, then run the Prisma migrations and seed the database with 20 Indian colleges and cutoff data.
+```bash
+npx prisma migrate dev --name init
+npx prisma db seed
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Features Built
 
-To learn more about Next.js, take a look at the following resources:
+1. **College Listing & Search**: Home page with debounced search input, max-fees slider, and college cards showing core stats.
+2. **College Details**: Detailed tabbed view (Overview, Courses, Placements, Reviews) leveraging Shadcn Tabs. Includes the ability to save colleges.
+3. **Compare Colleges**: Compare up to 3 selected colleges side-by-side using the `CompareBar` built directly into the home page and a dedicated `/compare` route.
+4. **Predictor Tool**: Input an exam and rank to fetch a list of colleges matching past cutoffs.
+5. **Authentication**: Sign up / Log in with NextAuth. Sessions are handled via JWT.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment Instructions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Vercel (Frontend & API)
+1. Import the repository in Vercel.
+2. Set the `DATABASE_URL`, `NEXTAUTH_SECRET`, and `NEXTAUTH_URL` environment variables.
+3. Vercel will automatically run `npm run build` which will generate the Prisma Client. Ensure your `package.json` build script or `postinstall` runs `prisma generate`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Database
+1. Use a managed Postgres service like Neon, Railway, or Render.
+2. The provided Neon `DATABASE_URL` works natively with Prisma.

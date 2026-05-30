@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { MapPin, Star, IndianRupee, Download, ChevronRight, Award } from 'lucide-react';
+import { SaveCollegeButton } from './SaveCollegeButton';
+import { CompareButton } from './CompareButton';
 
 interface CollegeCardProps {
   college: any;
@@ -19,6 +21,12 @@ export function CollegeCard({ college, onCompareToggle, isCompared, cutoffData }
           alt={college.name} 
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
+        
+        {/* Save Button */}
+        <div className="absolute top-3 right-3">
+          <SaveCollegeButton collegeId={college.id} />
+        </div>
+
         <div className="absolute top-3 left-3 flex flex-col gap-2">
           {college.nirfRank && (
             <div className="bg-amber-500 text-white text-xs font-black px-2.5 py-1 rounded-md shadow-md uppercase tracking-wider">
@@ -122,13 +130,18 @@ export function CollegeCard({ college, onCompareToggle, isCompared, cutoffData }
             <Link href={`/college/${college.id}`} className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors shadow-md hover:shadow-lg shadow-indigo-600/20">
               View Info <ChevronRight className="w-4 h-4" />
             </Link>
-            {onCompareToggle && (
+            {onCompareToggle ? (
               <button 
                 onClick={() => onCompareToggle(college)}
                 className={`flex-1 sm:flex-none flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-bold transition-colors border ${isCompared ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`}
               >
                 {isCompared ? 'Added to Compare' : '+ Compare'}
               </button>
+            ) : (
+              <CompareButton 
+                collegeId={college.id} 
+                className="flex-1 sm:flex-none flex items-center justify-center px-4 py-2.5 rounded-xl text-sm font-bold transition-colors border bg-white text-slate-700 border-slate-200 hover:bg-slate-50" 
+              />
             )}
           </div>
         </div>

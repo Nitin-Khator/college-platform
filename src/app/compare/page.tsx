@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useEffect, useState, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { College } from '@prisma/client';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button, buttonVariants } from '@/components/ui/button';
 import Link from 'next/link';
-import { Scale } from 'lucide-react';
+import { Scale, X } from 'lucide-react';
 
 // Create a fallback for Suspense in Next.js 14+ for useSearchParams
-import { Suspense } from 'react';
 
 function CompareContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const ids = searchParams.get('ids');
   const [colleges, setColleges] = useState<College[]>([]);
@@ -19,6 +19,9 @@ function CompareContent() {
 
   useEffect(() => {
     if (ids) {
+      // Sync URL to localStorage so we don't lose them on back navigation
+      localStorage.setItem('compareIds', JSON.stringify(ids.split(',')));
+      
       fetch(`/api/compare?ids=${ids}`)
         .then(res => res.json())
         .then(data => {
@@ -29,6 +32,17 @@ function CompareContent() {
       setLoading(false);
     }
   }, [ids]);
+
+  const removeCollege = (idToRemove: string) => {
+    const currentIds = ids?.split(',') || [];
+    const newIds = currentIds.filter(id => id !== idToRemove);
+    localStorage.setItem('compareIds', JSON.stringify(newIds));
+    if (newIds.length > 0) {
+      router.push(`/compare?ids=${newIds.join(',')}`);
+    } else {
+      router.push('/compare');
+    }
+  };
 
   if (loading) return <div className="text-center py-24 text-xl animate-pulse text-blue-600 font-medium">Loading comparison...</div>;
 
@@ -56,8 +70,11 @@ function CompareContent() {
             <TableRow className="hover:bg-transparent">
               <TableHead className="w-48 bg-gray-50 font-bold text-gray-900 border-r">Feature</TableHead>
               {colleges.map(c => (
-                <TableHead key={c.id} className="text-center py-6 min-w-[200px] border-r last:border-r-0">
-                  <div className="font-bold text-xl text-gray-900 mb-4">{c.name}</div>
+                <TableHead key={c.id} className="text-center py-6 min-w-[200px] border-r last:border-r-0 relative group">
+                  <button onClick={() => removeCollege(c.id)} className="absolute top-2 right-2 p-1 bg-red-50 text-red-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-100">
+                    <X className="w-4 h-4" />
+                  </button>
+                  <div className="font-bold text-xl text-gray-900 mb-4 px-4">{c.name}</div>
                   <div className="mt-2"><Link href={`/college/${c.id}`} className={buttonVariants({ size: "sm", variant: "default", className: "bg-indigo-600 hover:bg-indigo-700 shadow-md" })}>View Profile</Link></div>
                 </TableHead>
               ))}

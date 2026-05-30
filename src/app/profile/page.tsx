@@ -28,7 +28,7 @@ export default function ProfilePage() {
         .then(res => res.json())
         .then(data => {
           if (data.savedColleges) {
-            setSavedColleges(data.savedColleges.map((s: any) => s.college));
+            setSavedColleges(data.savedColleges);
           }
           setLoading(false);
         })

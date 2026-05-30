@@ -9,7 +9,9 @@ import { MapPin, IndianRupee, Star, GraduationCap, Briefcase, Building, ShieldCh
 import { Button } from '@/components/ui/button';
 import { useSession } from 'next-auth/react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { SimilarColleges } from '@/components/SimilarColleges';
+import { CompareButton } from '@/components/CompareButton';
 
 type CollegeWithDetails = College & {
   reviews: (Review & { user: { email: string } })[];
@@ -93,9 +95,15 @@ export default function CollegePage() {
                 </div>
               </div>
               
-              <Button onClick={saveCollege} size="lg" className="shrink-0 bg-white hover:bg-slate-100 text-indigo-700 font-bold rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.2)] h-14 px-8 transition-transform hover:scale-105 sticky top-24 z-50">
-                Save College
-              </Button>
+              <div className="flex flex-col sm:flex-row gap-3 shrink-0 sticky top-24 z-50">
+                <Button onClick={saveCollege} size="lg" className="bg-white hover:bg-slate-100 text-indigo-700 font-bold rounded-xl shadow-[0_0_20px_rgba(255,255,255,0.2)] h-14 px-8 transition-transform hover:scale-105">
+                  Save College
+                </Button>
+                <CompareButton 
+                  collegeId={college.id} 
+                  className="flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(79,70,229,0.4)] h-14 px-8 transition-transform hover:scale-105" 
+                />
+              </div>
             </div>
           </div>
         </div>

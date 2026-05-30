@@ -56,4 +56,4 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 2. The provided Neon `DATABASE_URL` works natively with Prisma.
 
 
-" LIVE WORKING URL OF PROJECT 🎓 CampusCompass — Your One-Stop Solution for College Admission = https://campus-compass-your-one-stop-soluti.vercel.app/ "
+ ## " LIVE WORKING URL OF PROJECT 🎓 CampusCompass — Your One-Stop Solution for College Admission = https://campus-compass-your-one-stop-soluti.vercel.app/ "
